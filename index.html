@@ -395,13 +395,18 @@ console.<span class="t-fn">log</span>(<span class="t-str">"ផលគុណ៖"</
                 <li><code class="ic">path.extname()</code> <strong>(ទាញយកកន្ទុយ File)៖</strong> ពិនិត្យមើលប្រភេទកន្ទុយ
                     File (ឧ. <code class="ic">.js</code>, <code class="ic">.png</code>, <code class="ic">.pdf</code>)។
                 </li>
-                <li><code class="ic">__dirname</code> <strong>(ទីតាំង Folder បច្ចុប្បន្ន)៖</strong> បង្ហាញទីតាំងពេញ
-                    (Absolute
-                    Path) នៃ Folder ដែលឯកសារកំពុងដំណើរការ។</li>
-                <li><code class="ic">__filename</code> <strong>(ទីតាំង File បច្ចុប្បន្ន)៖</strong>
-                    បង្ហាញទីតាំងពេញរួមទាំងឈ្មោះ
-                    File ដែលកំពុងដំណើរការ។</li>
             </ul>
+
+            <div style="margin-left: 16px;">
+                <p style="font-size: 0.80rem; font-weight: 600; margin: 4px 0 2px 0;">អថេរសកលរបស់ Node.js សម្រាប់បង្ហាញទីតាំង (Global
+                    Variables — តែងប្រើជាមួយ <code class="ic">path</code>, <code class="ic">fs</code> និង Express.js):</p>
+                <ul class="step-list" style="margin-top: 0;">
+                    <li><code class="ic">__dirname</code> <strong>(ទីតាំង Folder បច្ចុប្បន្ន)៖</strong> បង្ហាញទីតាំងពេញ
+                        (Absolute Path) នៃ Folder ដែលឯកសារកំពុងដំណើរការ។</li>
+                    <li><code class="ic">__filename</code> <strong>(ទីតាំង File បច្ចុប្បន្ន)៖</strong>
+                        បង្ហាញទីតាំងពេញរួមទាំងឈ្មោះ File ដែលកំពុងដំណើរការ។</li>
+                </ul>
+            </div>
 
             <p class="step-heading">3. ប្រើពេលណា (When to Use):</p>
             <p class="step-text">ប្រើនៅពេលយើងចង់អាន/សរសេរ File (ជាមួយ <code class="ic">fs</code>),
