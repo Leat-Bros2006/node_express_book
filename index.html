@@ -52,7 +52,7 @@
                 <strong class="author-name">លាត ប្រុស</strong>
             </div>
             <a href="https://t.me/leatbros0979445608" target="_blank" class="btn-telegram">
-                ទំនាក់ទំនងមកកាន់ខ្ញុំ &rarr;
+                ទំនាក់ទំនងតាម Telegram ➔
             </a>
         </div>
     </section>
@@ -385,12 +385,6 @@ console.<span class="t-fn">log</span>(<span class="t-str">"ផលគុណ៖"</
 
             <p class="step-heading">2. មុខងារ និងពាក្យបញ្ជាសំខាន់ៗ:</p>
             <ul class="step-list" style="margin-bottom: 4px;">
-                <li><code class="ic">__dirname</code> <strong>(ទីតាំង Folder បច្ចុប្បន្ន)៖</strong> បង្ហាញទីតាំងពេញ
-                    (Absolute
-                    Path) នៃ Folder ដែលឯកសារកំពុងដំណើរការ។</li>
-                <li><code class="ic">__filename</code> <strong>(ទីតាំង File បច្ចុប្បន្ន)៖</strong>
-                    បង្ហាញទីតាំងពេញរួមទាំងឈ្មោះ
-                    File ដែលកំពុងដំណើរការ។</li>
                 <li><code class="ic">path.join()</code> <strong>(តភ្ជាប់ទីតាំង)៖</strong> ភ្ជាប់ឈ្មោះ Folder និង File
                     ចូលគ្នាដោយប្រើសញ្ញា <code class="ic">/</code> ឬ <code class="ic">\</code> ត្រឹមត្រូវតាម OS
                     ស្វ័យប្រវត្តិ។</li>
@@ -401,6 +395,12 @@ console.<span class="t-fn">log</span>(<span class="t-str">"ផលគុណ៖"</
                 <li><code class="ic">path.extname()</code> <strong>(ទាញយកកន្ទុយ File)៖</strong> ពិនិត្យមើលប្រភេទកន្ទុយ
                     File (ឧ. <code class="ic">.js</code>, <code class="ic">.png</code>, <code class="ic">.pdf</code>)។
                 </li>
+                <li><code class="ic">__dirname</code> <strong>(ទីតាំង Folder បច្ចុប្បន្ន)៖</strong> បង្ហាញទីតាំងពេញ
+                    (Absolute
+                    Path) នៃ Folder ដែលឯកសារកំពុងដំណើរការ។</li>
+                <li><code class="ic">__filename</code> <strong>(ទីតាំង File បច្ចុប្បន្ន)៖</strong>
+                    បង្ហាញទីតាំងពេញរួមទាំងឈ្មោះ
+                    File ដែលកំពុងដំណើរការ។</li>
             </ul>
 
             <p class="step-heading">3. ប្រើពេលណា (When to Use):</p>
@@ -411,31 +411,23 @@ console.<span class="t-fn">log</span>(<span class="t-str">"ផលគុណ៖"</
             <div class="code-box">
                 <pre><span class="t-kw">const</span> path = <span class="t-fn">require</span>(<span class="t-str">'path'</span>);
 
-<span class="t-com">// ភ្ជាប់ទីតាំងទៅកាន់ឯកសារ public/index.html</span>
-<span class="t-kw">const</span> fullPath = path.<span class="t-fn">join</span>(__dirname, <span class="t-str">'public'</span>, <span class="t-str">'index.html'</span>);
+<span class="t-com">// 1. បង្ហាញទីតាំង Folder និង File បច្ចុប្បន្ន</span>
+console.<span class="t-fn">log</span>(<span class="t-str">'Dir:'</span>, __dirname);
+console.<span class="t-fn">log</span>(<span class="t-str">'File:'</span>, __filename);
 
-console.<span class="t-fn">log</span>(<span class="t-str">'Full Path:'</span>, fullPath);
-console.<span class="t-fn">log</span>(<span class="t-str">'File Name:'</span>, path.<span class="t-fn">basename</span>(fullPath));
-console.<span class="t-fn">log</span>(<span class="t-str">'Extension:'</span>, path.<span class="t-fn">extname</span>(fullPath));</pre>
-            </div>
+<span class="t-com">// 2. តភ្ជាប់ទីតាំង (join) និងបង្កើតទីតាំងពេញ (resolve)</span>
+<span class="t-kw">const</span> joinPath = path.<span class="t-fn">join</span>(__dirname, <span class="t-str">'public'</span>, <span class="t-str">'index.html'</span>);
+<span class="t-kw">const</span> absPath  = path.<span class="t-fn">resolve</span>(<span class="t-str">'uploads'</span>, <span class="t-str">'photo.png'</span>);
 
-            <p class="step-heading">5. Output (លទ្ធផលនៅលើ Terminal):</p>
-            <div class="terminal-window">
-                <div class="terminal-header">
-                    <div class="browser-dots"><span class="browser-dot dot-red"></span><span
-                            class="browser-dot dot-yellow"></span><span class="browser-dot dot-green"></span></div>
-                    <div class="terminal-title">Terminal — bash</div>
-                </div>
-                <div class="terminal-body">
-                    <div>$ node app.js</div>
-                    <div class="t-out">Full Path: /my-backend-api/public/index.html</div>
-                    <div class="t-out">File Name: index.html</div>
-                    <div class="t-out">Extension: .html</div>
-                </div>
+<span class="t-com">// 3. ទាញយកឈ្មោះ File (basename) និងកន្ទុយ File (extname)</span>
+console.<span class="t-fn">log</span>(<span class="t-str">'Join:'</span>, joinPath);
+console.<span class="t-fn">log</span>(<span class="t-str">'Resolve:'</span>, absPath);
+console.<span class="t-fn">log</span>(<span class="t-str">'File Name:'</span>, path.<span class="t-fn">basename</span>(joinPath));  <span class="t-com">// index.html</span>
+console.<span class="t-fn">log</span>(<span class="t-str">'Extension:'</span>, path.<span class="t-fn">extname</span>(absPath));    <span class="t-com">// .png</span></pre>
             </div>
 
             <div class="summary-box">
-                <strong>6. Summary (សង្ខេបមេរៀន)៖</strong> <strong>Path Module</strong> ប្រើសម្រាប់គ្រប់គ្រងទីតាំង
+                <strong>5. Summary (សង្ខេបមេរៀន)៖</strong> <strong>Path Module</strong> ប្រើសម្រាប់គ្រប់គ្រងទីតាំង
                 File/Folder ឱ្យដើរត្រូវគ្រប់ OS ដោយប្រើ <code class="ic">path.join(__dirname, ...)</code>
                 ជំនួសការសរសេរទីតាំងដោយដៃ ដើម្បីការពារ Error ពេលប្តូរម៉ាស៊ីន ឬ Upload ទៅ Server។
             </div>
@@ -1615,7 +1607,7 @@ app.<span class="t-fn">delete</span>(<span class="t-str">'/api/students/:id'</sp
                     <strong class="author-name">លាត ប្រុស</strong>
                 </div>
                 <a href="https://t.me/leatbros0979445608" target="_blank" class="btn-telegram">
-                    ទំនាក់ទំនងមកកាន់ខ្ញុំ &rarr;
+                    ទំនាក់ទំនងតាម Telegram ➔
                 </a>
             </div>
         </div>
