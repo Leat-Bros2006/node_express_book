@@ -400,8 +400,10 @@ console.<span class="t-fn">log</span>(<span class="t-str">"ផលគុណ៖"</
             </ul>
 
             <div style="margin-left: 16px;">
-                <p style="font-size: 0.80rem; font-weight: 600; margin: 4px 0 2px 0;">អថេរសកលរបស់ Node.js សម្រាប់បង្ហាញទីតាំង (Global
-                    Variables — តែងប្រើជាមួយ <code class="ic">path</code>, <code class="ic">fs</code> និង Express.js):</p>
+                <p style="font-size: 0.80rem; font-weight: 600; margin: 4px 0 2px 0;">អថេរសកលរបស់ Node.js
+                    សម្រាប់បង្ហាញទីតាំង (Global
+                    Variables — តែងប្រើជាមួយ <code class="ic">path</code>, <code class="ic">fs</code> និង Express.js):
+                </p>
                 <ul class="step-list" style="margin-top: 0;">
                     <li><code class="ic">__dirname</code> <strong>(ទីតាំង Folder បច្ចុប្បន្ន)៖</strong> បង្ហាញទីតាំងពេញ
                         (Absolute Path) នៃ Folder ដែលឯកសារកំពុងដំណើរការ។</li>
@@ -411,10 +413,14 @@ console.<span class="t-fn">log</span>(<span class="t-str">"ផលគុណ៖"</
             </div>
 
             <div style="margin-left: 16px;">
-                <p style="font-size: 0.80rem; font-weight: 600; margin: 4px 0 2px 0;">ប្រភេទនៃទីតាំងឯកសារ (Path Types):</p>
+                <p style="font-size: 0.80rem; font-weight: 600; margin: 4px 0 2px 0;">ប្រភេទនៃទីតាំងឯកសារ (Path Types):
+                </p>
                 <ul class="step-list" style="margin-top: 0;">
-                    <li><strong>Absolute Path (ទីតាំងពេញលេញ)៖</strong> ទីតាំងដែលចាប់ផ្តើមពីឫសនៃប្រព័ន្ធ (Root) តែម្តង (ឧ. <code class="ic">C:\app\index.js</code> ឬ <code class="ic">/home/app/index.js</code>)។</li>
-                    <li><strong>Relative Path (ទីតាំងធៀប)៖</strong> ទីតាំងដែលរាប់ធៀបចេញពី Folder បច្ចុប្បន្ន ដោយប្រើ <code class="ic">./</code> (Folder នេះ) ឬ <code class="ic">../</code> (ថយក្រោយ ១ ជាន់) (ឧ. <code class="ic">./public/index.html</code>)។</li>
+                    <li><strong>Absolute Path (ទីតាំងពេញលេញ)៖</strong> ទីតាំងដែលចាប់ផ្តើមពីឫសនៃប្រព័ន្ធ (Root) តែម្តង
+                        (ឧ. <code class="ic">C:\app\index.js</code> ឬ <code class="ic">/home/app/index.js</code>)។</li>
+                    <li><strong>Relative Path (ទីតាំងធៀប)៖</strong> ទីតាំងដែលរាប់ធៀបចេញពី Folder បច្ចុប្បន្ន ដោយប្រើ
+                        <code class="ic">./</code> (Folder នេះ) ឬ <code class="ic">../</code> (ថយក្រោយ ១ ជាន់) (ឧ. <code
+                            class="ic">./public/index.html</code>)។</li>
                 </ul>
             </div>
 
@@ -465,7 +471,8 @@ console.<span class="t-fn">log</span>(<span class="t-str">'Extension:'</span>, p
             <h2 class="ch-title">5. ការទាញយកព័ត៌មានប្រព័ន្ធកុំព្យូទ័រជាមួយ OS Module</h2>
 
             <p class="step-heading">1. Definition (និយមន័យ):</p>
-            <p class="step-text"><strong>OS Module (<code class="ic">Operating System</code>)</strong> គឺជា Built-in Module
+            <p class="step-text"><strong>OS Module (<code class="ic">Operating System</code>)</strong> គឺជា Built-in
+                Module
                 របស់ Node.js ដែលប្រើសម្រាប់ទាញយកព័ត៌មានលម្អិតអំពីប្រព័ន្ធកុំព្យូទ័រ ឬ Server ដែលកំពុងដំណើរការ ដូចជា
                 ប្រភេទ OS, CPU, RAM និងទីតាំង Home Directory។</p>
 
@@ -473,16 +480,20 @@ console.<span class="t-fn">log</span>(<span class="t-str">'Extension:'</span>, p
             <ul class="step-list" style="margin-bottom: 4px;">
                 <li><code class="ic">os.platform()</code> <strong>(ប្រភេទ OS)៖</strong> បង្ហាញប្រព័ន្ធប្រតិបត្តិការ
                     (ឧ. <code class="ic">win32</code> សម្រាប់ Windows, <code class="ic">darwin</code> សម្រាប់ macOS,
-                    <code class="ic">linux</code>)។</li>
+                    <code class="ic">linux</code>)។
+                </li>
                 <li><code class="ic">os.arch()</code> <strong>(ស្ថាបត្យកម្ម CPU)៖</strong> បង្ហាញប្រភេទ CPU
                     Architecture (ឧ. <code class="ic">x64</code>, <code class="ic">arm64</code>)។</li>
                 <li><code class="ic">os.cpus()</code> <strong>(ព័ត៌មាន CPU)៖</strong> ត្រឡប់ Array ផ្ទុកព័ត៌មាន Core
                     នីមួយៗរបស់ CPU (ប្រើ <code class="ic">.length</code> ដើម្បីរាប់ចំនួន Cores)។</li>
-                <li><code class="ic">os.totalmem()</code> / <code class="ic">os.freemem()</code>
-                    <strong>(ទំហំ RAM)៖</strong> បង្ហាញទំហំ RAM សរុប និង RAM ដែលនៅទំនេរ (គិតជា Bytes)។</li>
+                <li><code class="ic">os.totalmem()</code> <strong>(ទំហំ RAM សរុប)៖</strong> បង្ហាញទំហំ RAM
+                    សរុបរបស់ម៉ាស៊ីន (គិតជា Bytes)។</li>
+                <li><code class="ic">os.freemem()</code> <strong>(ទំហំ RAM ទំនេរ)៖</strong> បង្ហាញទំហំ RAM ដែលនៅទំនេរ
+                    (គិតជា Bytes)។</li>
                 <li><code class="ic">os.homedir()</code> <strong>(Home Folder)៖</strong> បង្ហាញទីតាំង Folder ដើមរបស់
                     User បច្ចុប្បន្ន។</li>
-                <li><code class="ic">os.uptime()</code> <strong>(រយៈពេលបើកម៉ាស៊ីន)៖</strong> បង្ហាញរយៈពេលដែលប្រព័ន្ធបានបើកដំណើរការ (គិតជាវិនាទី)។</li>
+                <li><code class="ic">os.uptime()</code> <strong>(រយៈពេលបើកម៉ាស៊ីន)៖</strong>
+                    បង្ហាញរយៈពេលដែលប្រព័ន្ធបានបើកដំណើរការ (គិតជាវិនាទី)។</li>
             </ul>
 
             <p class="step-heading">3. ប្រើពេលណា (When to Use):</p>
