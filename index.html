@@ -420,7 +420,8 @@ console.<span class="t-fn">log</span>(<span class="t-str">"ផលគុណ៖"</
                         (ឧ. <code class="ic">C:\app\index.js</code> ឬ <code class="ic">/home/app/index.js</code>)។</li>
                     <li><strong>Relative Path (ទីតាំងធៀប)៖</strong> ទីតាំងដែលរាប់ធៀបចេញពី Folder បច្ចុប្បន្ន ដោយប្រើ
                         <code class="ic">./</code> (Folder នេះ) ឬ <code class="ic">../</code> (ថយក្រោយ ១ ជាន់) (ឧ. <code
-                            class="ic">./public/index.html</code>)។</li>
+                            class="ic">./public/index.html</code>)។
+                    </li>
                 </ul>
             </div>
 
@@ -556,10 +557,10 @@ console.<span class="t-fn">log</span>(<span class="t-str">'Home Dir:'</span>, os
 
             <p class="step-heading">2. ភាពខុសគ្នាសំខាន់ៗ:</p>
             <ul class="step-list" style="margin-bottom: 4px;">
-                <li><strong>Synchronous (Blocking I/O)៖</strong> កូដរត់ពីលើចុះក្រោមតាមលំដាប់។ បើជួរទី ២ ត្រូវការពេល ៥
+                <li><strong>Synchronous (Blocking)៖</strong> កូដរត់ពីលើចុះក្រោមតាមលំដាប់។ បើជួរទី ២ ត្រូវការពេល ៥
                     វិនាទី
                     ជួរទី ៣ ត្រូវរង់ចាំ ៥ វិនាទីដែរ (ធ្វើឱ្យ Server យឺត ឬគាំងពេលមានអ្នកប្រើច្រើន)។</li>
-                <li><strong>Asynchronous (Non-blocking I/O)៖</strong> កូដមិនរង់ចាំកិច្ចការយូរទេ (ដូចជាការទាញទិន្នន័យពី
+                <li><strong>Asynchronous (Non-blocking)៖</strong> កូដដំណើរការមិនរង់ចាំគ្នា (ដូចជាការទាញទិន្នន័យពី
                     Database ឬអាន File ធំៗ) គឺវាបន្តទៅជួរបន្ទាប់ភ្លាម ហើយពេលកិច្ចការយូរនោះចប់
                     ទើបវាបង្ហាញលទ្ធផលតាមក្រោយ។
                 </li>
@@ -634,10 +635,8 @@ console.<span class="t-fn">log</span>(<span class="t-str">"៣. បន្តប�
             <h2 class="ch-title">7. ការគ្រប់គ្រង File &amp; Folder ជាមួយ fs (Synchronous)</h2>
 
             <p class="step-heading">1. Definition (និយមន័យ):</p>
-            <p class="step-text"><strong>FS (<code class="ic">File System</code>) Synchronous</strong>
-                គឺជាវិធីគ្រប់គ្រងឯកសារ និង Folder ដោយដំណើរការតាមលំដាប់ពីលើចុះក្រោម (Blocking)
-                ពោលគឺត្រូវរង់ចាំឱ្យកិច្ចការមួយចប់សិន ទើបបន្តទៅបន្ទាត់បន្ទាប់។</p>
-
+            <p class="step-text"><strong>FS (File System) Synchronous</strong>
+                គឺជាវិធីគ្រប់គ្រង File និង Folder (ដូចជា៖ បង្កើត, អាន, កែប្រែ និងលុប) ដោយដំណើរការតាមលំដាប់ពីលើចុះក្រោម​ ពោលគឺត្រូវរង់ចាំឱ្យកិច្ចការមួយចប់សិន ទើបបន្តទៅបន្ទាត់បន្ទាប់។</p>
             <p class="step-heading">2. មុខងារ និង Methods សំខាន់ៗ (Sync):</p>
             <ul class="step-list" style="margin-bottom: 4px;">
                 <li><code class="ic">fs.writeFileSync(file, data)</code> <strong>(Create/Overwrite)៖</strong> បង្កើត
@@ -715,10 +714,10 @@ fs.<span class="t-fn">rmSync</span>(<span class="t-str">'logs'</span>, { recursi
             <h2 class="ch-title">8. ការគ្រប់គ្រង File &amp; Folder ជាមួយ fs (Asynchronous)</h2>
 
             <p class="step-heading">1. Definition (និយមន័យ):</p>
-            <p class="step-text"><strong>FS (<code class="ic">File System</code>) Asynchronous</strong>
-                គឺជាវិធីគ្រប់គ្រងឯកសារ និង Folder ដោយមិនរង់ចាំកិច្ចការចប់សិនឡើយ (Non-blocking) ពោលគឺអនុញ្ញាតឱ្យ Server
-                បន្តដំណើរការកិច្ចការផ្សេងទៀតបានភ្លាមៗ តាមរយៈការប្រើ <strong>Callback</strong> ឬ <strong>Promises (<code
-                        class="ic">async/await</code>)</strong>។
+            <p class="step-text"><strong>FS (File System) Asynchronous</strong>
+                គឺជាវិធីគ្រប់គ្រង File និង Folder (ដូចជា៖ បង្កើត, អាន, កែប្រែ និងលុប) ដោយមិនរង់ចាំកិច្ចការចប់សិនឡើយ
+                ពោលគឺអនុញ្ញាតឱ្យ Server បន្តដំណើរការកិច្ចការផ្សេងទៀតបានភ្លាមៗ តាមរយៈការប្រើ
+                <strong>Callback</strong> ឬ <strong>Promises (<code class="ic">async/await</code>)</strong>។
             </p>
 
             <p class="step-heading">2. មុខងារ និង Methods សំខាន់ៗ (Async Callback):</p>
